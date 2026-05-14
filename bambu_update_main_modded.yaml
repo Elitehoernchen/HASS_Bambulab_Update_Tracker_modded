@@ -520,7 +520,7 @@ action:
               {% set remain_mins = states(printer_remaining_time_var) | float %} {% set remain_mins = (remain_mins * 60) | int %} {% else %}
               {% set remain_mins = states(printer_remaining_time_var) | int %} {% endif %} {% set h = remain_mins
               // 60 %} {% set m = remain_mins % 60 %}|Verbleibend: {% if h > 0 %}{{
-              h }}h {% endif %}{{ m }}min {% endif %} {% endif %}\|🔗{{ states(printer_task_name_var) }}
+              h }}h {% endif %}{{ m }}min {% endif %} {% endif %} |🔗{{ states(printer_task_name_var) }}
 
               '
             data:
