@@ -372,6 +372,7 @@ variables:
   enable_quiet_time_var: !input enable_quiet_time
   quiet_time_start_var: !input quiet_time_start
   quiet_time_end_var: !input quiet_time_end
+  tagname: "3dDruck"
 mode: parallel
 trigger:
 - trigger: state
@@ -534,7 +535,7 @@ action:
               persistent: true
               ledColor: "blue"
               visibility: private
-              tag: '{{ states(printer_task_name_var) }}'
+              tag: tagname
               notification_icon: mdi:printer-3d-nozzle-outline
               icon_url: "{% if printer_camera_var %}\n  /api/camera_proxy/{{ printer_camera_var
                 }}\n{% else %}\n  {{ state_attr(printer_cover_image_var, 'entity_picture')
@@ -576,7 +577,7 @@ action:
           data:
             message: clear_notification
             data:
-              tag: '{{ states(printer_task_name_var) }}'
+              tag: tagname
     - repeat:
         for_each: !input notify_device
         sequence:
@@ -614,6 +615,7 @@ action:
                 }}'
               visibility: private
               notification_icon: mdi:printer-3d-nozzle-outline
+              tag: tagname
               icon_url: "{% if printer_camera_var %}\n  /api/camera_proxy/{{ printer_camera_var
                 }}\n{% else %}\n  {{ state_attr(printer_cover_image_var, 'entity_picture')
                 }}\n{% endif %}"
